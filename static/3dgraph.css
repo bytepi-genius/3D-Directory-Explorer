@@ -1,0 +1,225 @@
+/* ============================================
+   3D GRAPH CONTROLS
+   ============================================ */
+.three-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.filter-btn {
+    padding: 6px 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+    color: white;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+#searchInput {
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    border-radius: 20px;
+    font-size: 13px;
+    width: 150px;
+    transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #667eea;
+    background: rgba(255,255,255,0.1);
+}
+
+#searchInput::placeholder {
+    color: #666;
+}
+
+#threeViewContainer {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0a0a1a;
+}
+
+#three-container {
+    width: 100%;
+    height: 600px;
+    cursor: grab;
+}
+
+#three-container:active {
+    cursor: grabbing;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .three-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-group {
+        justify-content: center;
+    }
+    
+    #searchInput {
+        width: 100%;
+    }
+    
+    #three-container {
+        height: 400px;
+    }
+}
+
+/* ============================================
+   3D GRAPH CONTROLS
+   ============================================ */
+.three-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.filter-btn {
+    padding: 6px 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+    color: white;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+#searchInput {
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    border-radius: 20px;
+    font-size: 13px;
+    width: 150px;
+    transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #667eea;
+    background: rgba(255,255,255,0.1);
+}
+
+#searchInput::placeholder {
+    color: #666;
+}
+
+#threeViewContainer {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0a0a1a;
+}
+
+#three-container {
+    width: 100%;
+    height: 600px;
+    cursor: grab;
+}
+
+#three-container:active {
+    cursor: grabbing;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .three-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-group {
+        justify-content: center;
+    }
+    
+    #searchInput {
+        width: 100%;
+    }
+    
+    #three-container {
+        height: 400px;
+    }
+}

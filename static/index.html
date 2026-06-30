@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Folder Explorer</title>
+    <link rel="stylesheet" href="/style.css" />
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 3D Folder Explorer</h1>
+
+        <!-- Controls -->
+        <div class="controls">
+            <input type="text" id="pathInput" placeholder="Enter folder path (e.g., C:\Programs)" />
+            <button id="scanBtn">🔍 Scan</button>
+        </div>
+
+        <!-- Error -->
+        <div id="errorBox" class="hidden error"></div>
+
+        <!-- Progress -->
+        <div id="progressBox" class="hidden">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText">Scanning...</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="graph3d">🌐 3D Graph</button>
+            <button class="tab-btn" data-tab="stats">📊 Statistics</button>
+        </div>
+
+        <!-- Stats -->
+        <div id="stats" class="three-stats hidden"></div>
+
+        <!-- Tab: 3D Graph -->
+        <div id="tab-graph3d" class="tab-content active">
+            <div id="threeViewContainer">
+                <div class="three-controls">
+                    <button class="filter-btn" id="spinToggle">⏸️ Pause Spin</button>
+                    <button class="filter-btn" id="resetView">🔄 Reset View</button>
+                    <button class="filter-btn" id="goHome">🏠 Home</button>
+                    <span class="hint-text">💡 Double-click folders to enter | Scroll to zoom</span>
+                </div>
+                <div id="three-container"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Statistics -->
+        <div id="tab-stats" class="tab-content">
+            <div class="stats-dashboard">
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <span class="filter-label">🔍 Search:</span>
+                        <input type="text" id="fileSearchInput" placeholder="Search by name..." />
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">📂 Type:</span>
+                        <select id="typeFilter">
+                            <option value="all">All Types</option>
+                            <option value="folder">📁 Folders</option>
+                            <option value="file">📄 Files</option>
+                            <option value="code">💻 Code</option>
+                            <option value="document">📝 Documents</option>
+                            <option value="media">🎬 Media</option>
+                            <option value="archive">📦 Archives</option>
+                            <option value="executable">⚙️ Executable</option>
+                            <option value="other">📂 Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">📏 Size:</span>
+                        <select id="sizeFilter">
+                            <option value="all">All Sizes</option>
+                            <option value="small">Small (&lt; 10KB)</option>
+                            <option value="medium">Medium (10KB - 1MB)</option>
+                            <option value="large">Large (1MB - 50MB)</option>
+                            <option value="huge">Huge (&gt; 50MB)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">📅 Age:</span>
+                        <select id="ageFilter">
+                            <option value="all">All Ages</option>
+                            <option value="recent">Recent (&lt; 7 days)</option>
+                            <option value="moderate">Moderate (7-30 days)</option>
+                            <option value="old">Old (&gt; 30 days)</option>
+                        </select>
+                    </div>
+                    <button id="clearFilters" class="filter-btn">🔄 Clear Filters</button>
+                </div>
+
+                <!-- Filtered Results Count -->
+                <div id="filteredCount" class="filtered-count"></div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card clickable" data-type="all">
+                        <div class="summary-icon">📊</div>
+                        <div class="summary-value" id="totalFiles">0</div>
+                        <div class="summary-label">Total Files</div>
+                    </div>
+                    <div class="summary-card clickable" data-type="folder">
+                        <div class="summary-icon">📁</div>
+                        <div class="summary-value" id="totalFolders">0</div>
+                        <div class="summary-label">Total Folders</div>
+                    </div>
+                    <div class="summary-card clickable" data-type="size">
+                        <div class="summary-icon">📏</div>
+                        <div class="summary-value" id="totalSize">0 B</div>
+                        <div class="summary-label">Total Size</div>
+                    </div>
+                    <div class="summary-card clickable" data-type="location">
+                        <div class="summary-icon">📂</div>
+                        <div class="summary-value" id="currentLocation">Root</div>
+                        <div class="summary-label">Current Location</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card clickable-chart" data-chart="type">
+                        <h3>📊 File Types Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="typeChart"></canvas>
+                        </div>
+                        <div class="chart-hint">💡 Click on bars to filter</div>
+                    </div>
+                    <div class="chart-card clickable-chart" data-chart="size">
+                        <h3>📈 File Size Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="sizeChart"></canvas>
+                        </div>
+                        <div class="chart-hint">💡 Click on bars to filter</div>
+                    </div>
+                    <div class="chart-card clickable-chart" data-chart="pie">
+                        <h3>📁 Files vs Folders</h3>
+                        <div class="chart-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                        <div class="chart-hint">💡 Click on slices to filter</div>
+                    </div>
+                    <div class="chart-card clickable-chart" data-chart="age">
+                        <h3>📅 File Age Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="ageChart"></canvas>
+                        </div>
+                        <div class="chart-hint">💡 Click on slices to filter</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Results Table -->
+                <div class="results-section">
+                    <h3>📋 Filtered Results <span id="resultCount">(0 items)</span></h3>
+                    <div class="table-container">
+                        <table id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Size</th>
+                                    <th>Extension</th>
+                                    <th>Path</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody">
+                                <tr><td colspan="5" class="no-results">No items found</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="export-section">
+                    <button id="exportExcel" class="export-btn">📥 Download as Excel</button>
+                    <button id="exportCSV" class="export-btn">📥 Download as CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalTitle">Details</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/3dgraph.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>
